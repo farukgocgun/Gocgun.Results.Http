@@ -17,7 +17,8 @@ Maps `Gocgun.Results` to ASP.NET Core `TypedResults`. `Gocgun.Results` does not 
 | `UnsupportedMediaType` | 415 |
 | `BusinessRule` | 422 |
 | `RateLimited` | 429 |
-| Any other value | 500 |
+| `ServiceUnavailable` | 503 |
+| `Unexpected`, any other value | 500 |
 
 Success with no payload is 204. Success with `Item` is 200. `ToCreatedHttpResult` is 201. Failures are `application/problem+json` and never HTTP 200. The problem body carries `code`.
 

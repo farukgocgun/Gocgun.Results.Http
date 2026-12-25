@@ -4,7 +4,7 @@
     <IsPackable>true</IsPackable>
     <PackageId>Gocgun.Results.Http</PackageId>
     <Description>Maps Gocgun.Results to TypedResults. Gocgun.Results stays free of ASP.NET.</Description>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

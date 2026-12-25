@@ -26,6 +26,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Gocgun.Results is a sibling ProjectReference, and actions/checkout cannot write outside the workspace.
+      - name: Check out Gocgun.Results next to this repository
+        run: git clone --depth 1 "$GITHUB_SERVER_URL/farukgocgun/Gocgun.Results.git" "$GITHUB_WORKSPACE/../Gocgun.Results"
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
