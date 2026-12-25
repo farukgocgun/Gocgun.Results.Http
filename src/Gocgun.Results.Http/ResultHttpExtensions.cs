@@ -21,6 +21,7 @@ public static class ResultHttpExtensions
         ErrorType.BusinessRule => StatusCodes.Status422UnprocessableEntity,
         ErrorType.RateLimited => StatusCodes.Status429TooManyRequests,
         ErrorType.ServiceUnavailable => StatusCodes.Status503ServiceUnavailable,
+        ErrorType.Unexpected => StatusCodes.Status500InternalServerError,
         _ => StatusCodes.Status500InternalServerError,
     };
 

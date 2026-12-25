@@ -170,6 +170,14 @@ public sealed class ResultHttpExtensionsTests
     }
 
     [Fact]
+    public async Task Unexpected_Returns500()
+    {
+        var executed = await HttpResultExecutor.ExecuteAsync(Result.Failure(Error.Unexpected("Reports.RenderFailed", "Report could not be created.")).ToHttpResult());
+
+        AssertProblem(executed, StatusCodes.Status500InternalServerError, "Reports.RenderFailed");
+    }
+
+    [Fact]
     public async Task RateLimited_Returns429()
     {
         var metadata = new Dictionary<string, object?>(StringComparer.Ordinal)
@@ -252,6 +260,8 @@ public sealed class ResultHttpExtensionsTests
             Error.UnsupportedMediaType("UnsupportedMedia", "No"),
             Error.BusinessRule("ConditionNotSupported", "No"),
             Error.RateLimited("RateLimited", "Slow", new Dictionary<string, object?>(StringComparer.Ordinal) { ["retryAfterSeconds"] = 1 }),
+            Error.ServiceUnavailable("Ai.ProviderNotConfigured", "No provider"),
+            Error.Unexpected("Reports.RenderFailed", "Failed"),
         ];
 
         foreach (var error in errors)
@@ -264,13 +274,13 @@ public sealed class ResultHttpExtensionsTests
     }
 
     [Fact]
-    public void DefinedErrorTypes_DoNotMapTo200Or500()
+    public void DefinedErrorTypes_DoNotMapTo200_AndOnlyUnexpectedMapsTo500()
     {
         foreach (var type in Enum.GetValues<ErrorType>())
         {
             var status = ResultHttpExtensions.GetStatusCode(type);
             Assert.NotEqual(StatusCodes.Status200OK, status);
-            Assert.NotEqual(StatusCodes.Status500InternalServerError, status);
+            Assert.Equal(type == ErrorType.Unexpected, status == StatusCodes.Status500InternalServerError);
         }
     }
 
